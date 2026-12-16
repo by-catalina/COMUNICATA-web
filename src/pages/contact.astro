@@ -1,0 +1,91 @@
+
+---
+/*
+  Página Contact de COMUNICATA.
+  Invitación a conectar y conocer la marca.
+*/
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Boton from "../components/ui/Boton.astro";
+---
+
+<Layout title="Contact | COMUNICATA">
+  <section class="py-20 md:py-32">
+    <Contenedor>
+      <div class="max-w-4xl" data-revelar>
+        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-marca">
+          03 / LET'S CONNECT
+        </p>
+
+        <h1 class="mt-6 font-titulos text-6xl font-bold leading-tight tracking-tight text-texto md:text-8xl">
+          LET'S MAKE <span class="text-marca">IT HAPPEN.</span>
+        </h1>
+
+        <p class="mt-8 max-w-2xl font-texto text-xl leading-relaxed text-texto-suave">
+          Great ideas begin with a conversation. Whether you have
+          a creative project, a collaboration in mind or simply
+          want to say hello, I'd love to hear from you.
+        </p>
+      </div>
+
+      <div class="mt-20 grid gap-10 md:grid-cols-2">
+        <div
+          class="borde-marca rounded-marca bg-superficie p-8 shadow-marca md:p-10"
+          data-revelar
+        >
+          <p class="text-sm font-semibold uppercase tracking-widest text-marca">
+            SAY HELLO
+          </p>
+
+          <h2 class="mt-5 font-titulos text-3xl font-bold text-texto">
+            Have an idea? Let's talk.
+          </h2>
+
+          <p class="mt-5 font-texto leading-relaxed text-texto-suave">
+            Estoy abierta a compartir ideas, conocer nuevos proyectos
+            y conectar con personas que también creen en el poder
+            de la creatividad y la comunicación.
+          </p>
+
+          <div class="mt-8">
+            
+<Boton href="mailto:catalinaramos1222@gmail.com">
+
+              SEND ME AN EMAIL
+            </Boton>
+          </div>
+
+          <p class="mt-4 text-sm text-texto-suave">
+            Próximamente encontrarás aquí mi correo de contacto.
+          </p>
+        </div>
+
+        <div
+          class="flex flex-col justify-center rounded-marca bg-borde/20 p-8 md:p-10"
+          data-revelar
+        >
+          <p class="font-titulos text-sm font-bold uppercase tracking-widest text-marca">
+            THE CREATIVE CONNECTION
+          </p>
+
+          <h2 class="mt-6 font-titulos text-4xl font-bold leading-tight text-texto">
+            GOOD IDEAS ARE BETTER WHEN SHARED.
+          </h2>
+
+          <p class="mt-6 font-texto leading-relaxed text-texto-suave">
+            La comunicación nos permite conectar perspectivas,
+            descubrir oportunidades y transformar ideas en
+            experiencias que dejan huella.
+          </p>
+
+          <a
+            href="/explore"
+            class="mt-8 w-fit border-b-2 border-marca pb-2 font-titulos font-bold text-marca hover:opacity-70"
+          >
+            DISCOVER MY WORK →
+          </a>
+        </div>
+      </div>
+    </Contenedor>
+  </section>
+</Layout>

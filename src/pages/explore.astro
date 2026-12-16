@@ -1,0 +1,105 @@
+
+---
+/*
+  Página Explore de COMUNICATA.
+  Proyectos reales de comunicación, diseño y cobertura.
+*/
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+
+const proyectos = [
+  {
+    numero: "01",
+    categoria: "CONTENT CREATION · VIDEO",
+    titulo: "Debut de Ecuador en el Mundial",
+    descripcion:
+      "Proyecto audiovisual realizado para la UIDE, en el que participé en la creación de contenido sobre el debut de Ecuador en el Mundial, combinando comunicación, creatividad y narrativa visual.",
+    imagen: "/debut-ecuador.jpg",
+    alt: "Fotografía del proyecto sobre el debut de Ecuador en el Mundial",
+  },
+  {
+    numero: "02",
+    categoria: "DESIGN · PERSONAL BRANDING",
+    titulo: "Mi portafolio creativo",
+    descripcion:
+      "Portafolio personal diseñado en Canva, donde reuní mis trabajos, habilidades e intereses creativos. Este proyecto me permitió experimentar con el diseño visual y desarrollar mi identidad personal.",
+    imagen: "/portafolio.jpg",
+    alt: "Captura del portafolio personal diseñado en Canva",
+  },
+  {
+    numero: "03",
+    categoria: "EVENT COVERAGE · SPORTS COMMUNICATION",
+    titulo: "Cobertura Copa Mitad del Mundo",
+    descripcion:
+      "Experiencia de cobertura de la Copa Mitad del Mundo, en la que participé en la creación de contenido y el registro de momentos del evento deportivo, poniendo en práctica mis habilidades de comunicación.",
+    imagen: "/copa-mitad-del-mundo.jpg",
+    alt: "Fotografía de la cobertura de la Copa Mitad del Mundo",
+  },
+];
+---
+
+<Layout title="Explore | COMUNICATA">
+  <section class="py-20 md:py-32">
+    <Contenedor>
+      <div class="max-w-4xl" data-revelar>
+        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-marca">
+          02 / EXPLORE MY WORLD
+        </p>
+
+        <h1 class="mt-6 font-titulos text-6xl font-bold leading-tight tracking-tight text-texto md:text-8xl">
+          THE CREATIVE <span class="text-marca">SIDE.</span>
+        </h1>
+
+        <p class="mt-8 max-w-2xl font-texto text-xl leading-relaxed text-texto-suave">
+          A little look into my creative world. Here are some of the
+          projects and experiences that have helped me explore my
+          passion for communication, content creation and design.
+        </p>
+      </div>
+
+      <div
+        class="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+        data-revelar-cascada
+      >
+        {
+          proyectos.map((proyecto) => (
+            <article class="borde-marca overflow-hidden rounded-marca bg-superficie shadow-marca transition-transform duration-300 hover:-translate-y-1">
+              <img
+                src={proyecto.imagen}
+                alt={proyecto.alt}
+                class="aspect-[4/3] w-full object-cover"
+                loading="lazy"
+              />
+
+              <div class="p-7">
+                <p class="font-texto text-xs font-semibold tracking-widest text-marca">
+                  {proyecto.categoria}
+                </p>
+
+                <h2 class="mt-4 font-titulos text-2xl font-bold text-texto">
+                  {proyecto.titulo}
+                </h2>
+
+                <p class="mt-4 font-texto leading-relaxed text-texto-suave">
+                  {proyecto.descripcion}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-20 border-t border-borde pt-10" data-revelar>
+        <h2 class="font-titulos text-2xl font-bold text-texto">
+          EVERY IDEA HAS A STORY.
+        </h2>
+
+        <p class="mt-4 max-w-2xl font-texto text-texto-suave">
+          Cada proyecto representa una experiencia diferente,
+          una oportunidad para aprender y una nueva manera
+          de contar historias.
+        </p>
+      </div>
+    </Contenedor>
+  </section>
+</Layout>

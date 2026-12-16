@@ -1,0 +1,123 @@
+/*
+  Hoja de estilos global.
+  Aquí viven las decisiones de diseño (tokens): tipografías, colores, esquinas, bordes y sombras.
+  Los valores salen del brief (pack/brief.md). Mientras no esté lleno,
+  la plantilla se ve en escala de grises y con fuentes del sistema, a propósito.
+  Los componentes NO definen colores propios: usan las clases que salen de aquí
+  (bg-fondo, text-texto, bg-marca, font-titulos, rounded-marca, borde-marca, shadow-marca...).
+*/
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   1. Tipografías locales (sección 4 del brief)
+   Los archivos están en pack/fuentes/. Por cada archivo, un @font-face:
+
+   @font-face {
+     font-family: "Nombre de la fuente";
+     src: url("../../pack/fuentes/archivo.woff2") format("woff2");
+     font-weight: 400;
+     font-style: normal;
+     font-display: swap;
+   }
+
+   format(): "woff2" para .woff2, "woff" para .woff,
+             "truetype" para .ttf, "opentype" para .otf
+   --------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------
+   2. Tokens de diseño (secciones 3, 4 y 5 del brief)
+   Cada variable crea clases de Tailwind. Ejemplo:
+   --color-marca  ->  bg-marca, text-marca, border-marca
+   La paleta por defecto de Tailwind (blue-500, red-300...) está
+   desactivada a propósito: solo existen estos colores.
+   --------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+
+@theme {
+  --color-*: initial;
+
+  /* Colores de COMUNICATA */
+  --color-fondo: #FAF6F0;
+  --color-superficie: #FFFCF8;
+  --color-texto: #382B2B;
+  --color-texto-suave: #6D5A58;
+  --color-borde: #D8A7B1;
+  --color-marca: #6D293D;
+  --color-marca-contraste: #FFFFFF;
+
+  /* Tipografías */
+  --font-titulos: "Space Grotesk", sans-serif;
+  --font-texto: "DM Sans", sans-serif;
+
+  /* Esquinas y sombras */
+  --radius-marca: 8px;
+  --shadow-marca: 0 8px 24px rgba(56, 43, 43, 0.10);
+}
+
+
+:root {
+  --borde-ancho: 1px; /* POR DEFINIR -> borde-marca */
+}
+
+/* Borde de la marca: grosor y color salen de los tokens. */
+@utility borde-marca {
+  border: var(--borde-ancho) solid var(--color-borde);
+}
+
+/* ---------------------------------------------------------------
+   3. Estilos base (etiquetas HTML sin clases)
+   --------------------------------------------------------------- */
+
+@layer base {
+  html {
+    @apply bg-fondo font-texto text-texto antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-titulos;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-marca text-marca-contraste;
+  }
+
+  /* Foco visible para quien navega con teclado. No lo quites. */
+  :focus-visible {
+    outline: 3px solid var(--color-texto);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Estado inicial de las animaciones (ver src/scripts/animaciones.ts).
+     La clase "animar" solo existe si hay JavaScript y el usuario no pidió
+     menos movimiento; sin ella, todo se ve normal. */
+  html.animar [data-revelar],
+  html.animar [data-revelar-cascada] > * {
+    opacity: 0;
+  }
+}

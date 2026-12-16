@@ -1,0 +1,81 @@
+
+---
+/*
+  Página About de COMUNICATA.
+  Presentación personal y universo creativo.
+*/
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+---
+
+<Layout title="About | COMUNICATA">
+  <section class="py-20 md:py-32">
+    <Contenedor>
+      <div class="max-w-4xl">
+        <p
+          class="text-sm font-semibold uppercase tracking-[0.3em] text-marca"
+          data-revelar
+        >
+          01 / GET TO KNOW ME
+        </p>
+
+        <h1
+          class="mt-6 font-titulos text-6xl font-bold leading-tight tracking-tight text-texto md:text-8xl"
+          data-revelar
+        >
+          BEHIND <span class="text-marca">THE IDEAS.</span>
+        </h1>
+
+        <p
+          class="mt-8 max-w-2xl font-texto text-xl leading-relaxed text-texto-suave"
+          data-revelar
+        >
+          Hi! I'm Catalina, a creative mind passionate about communication,
+          storytelling and turning ideas into something meaningful.
+        </p>
+      </div>
+
+      <div class="mt-20 grid items-center gap-12 md:grid-cols-2">
+        <div
+          class="overflow-hidden rounded-marca bg-superficie shadow-marca borde-marca"
+          data-revelar
+        >
+          <img
+            
+src="/catalina.jpg"
+
+            alt="Retrato de Catalina, creadora de COMUNICATA"
+            class="aspect-[4/5] w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+
+        <div data-revelar>
+          <p class="mb-4 font-titulos text-3xl font-bold text-marca">
+            A LITTLE ABOUT ME
+          </p>
+
+          <p class="font-texto leading-relaxed text-texto-suave">
+            Soy Catalina, estudiante de Comunicación y Medios Digitales.
+            Me encanta explorar el mundo de la creatividad, el contenido
+            digital y las historias que conectan con las personas.
+          </p>
+
+          <p class="mt-6 font-texto leading-relaxed text-texto-suave">
+            COMUNICATA es una forma de compartir mis ideas, proyectos
+            e inspiración. Creo que la comunicación va más allá de
+            transmitir mensajes: también es una manera de expresar,
+            conectar y crear experiencias.
+          </p>
+
+          <a
+            href="/explore"
+            class="mt-8 inline-block border-b-2 border-marca pb-2 font-titulos font-bold text-marca transition-opacity hover:opacity-70"
+          >
+            EXPLORE MY WORLD →
+          </a>
+        </div>
+      </div>
+    </Contenedor>
+  </section>
+</Layout>

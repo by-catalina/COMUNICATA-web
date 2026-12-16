@@ -1,0 +1,39 @@
+
+---
+/*
+  Sección final del Home de COMUNICATA.
+  Invita a los visitantes a conocer más sobre la marca.
+*/
+import Seccion from "../ui/Seccion.astro";
+import Boton from "../ui/Boton.astro";
+---
+
+<Seccion
+  id="descubre"
+  etiqueta="02 / DISCOVER"
+  titulo="MORE THAN JUST IDEAS."
+>
+  <div class="max-w-3xl" data-revelar>
+    <p class="font-texto text-lg leading-relaxed text-texto-suave md:text-xl">
+      Detrás de cada idea hay una historia, una perspectiva y
+      una forma diferente de ver el mundo. COMUNICATA nace
+      de la pasión por comunicar, crear y descubrir nuevas
+      maneras de conectar con las personas.
+    </p>
+
+    <p class="mt-6 font-texto text-lg leading-relaxed text-texto-suave">
+      Este es mi espacio para compartir proyectos, inspiración
+      y todo aquello que hace parte de mi universo creativo.
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <Boton href="/about">
+        GET TO KNOW ME
+      </Boton>
+
+      <Boton href="/explore" variante="secundario">
+        EXPLORE MY WORLD
+      </Boton>
+    </div>
+  </div>
+</Seccion>

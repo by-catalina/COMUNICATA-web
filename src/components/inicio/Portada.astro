@@ -1,0 +1,54 @@
+
+---
+/*
+  Portada principal de COMUNICATA.
+  Primera sección de Home, con un único h1.
+*/
+import Boton from "../ui/Boton.astro";
+import Contenedor from "../ui/Contenedor.astro";
+---
+
+<section id="inicio" class="relative overflow-hidden py-24 md:py-36">
+  <Contenedor>
+    <div class="max-w-4xl">
+
+      <p
+        class="mb-6 text-sm font-semibold uppercase tracking-[0.3em] text-marca"
+        data-revelar
+      >
+        Creative mind. Meaningful ideas.
+      </p>
+
+      <h1
+        class="font-titulos text-6xl font-bold leading-[0.95] tracking-tight text-texto md:text-8xl"
+        data-revelar
+      >
+        THIS IS <span class="text-marca">COMUNICATA.</span>
+      </h1>
+
+      <p
+        class="mt-10 max-w-2xl font-texto text-lg leading-relaxed text-texto-suave md:text-xl"
+        data-revelar
+      >
+        Un espacio donde la comunicación, la creatividad y las ideas
+        se encuentran. Me apasiona transformar conceptos en historias,
+        crear contenido con intención y conectar con las personas
+        a través de experiencias auténticas.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-4" data-revelar>
+        <Boton href="/explore">EXPLORE MY WORLD</Boton>
+        <Boton href="/about" variante="secundario">
+          GET TO KNOW ME
+        </Boton>
+      </div>
+
+    </div>
+  </Contenedor>
+
+  <div
+    class="pointer-events-none absolute -bottom-20 -right-20
+           h-72 w-72 rounded-full bg-borde/20 blur-3xl"
+    aria-hidden="true"
+  ></div>
+</section>

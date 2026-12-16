@@ -1,0 +1,66 @@
+
+---
+/*
+  Segunda sección de Home.
+  Presenta la esencia y las áreas creativas de COMUNICATA.
+*/
+import Seccion from "../ui/Seccion.astro";
+
+const areas = [
+  {
+    numero: "01",
+    nombre: "Communication",
+    detalle: "Ideas y mensajes que generan conexiones reales."
+  },
+  {
+    numero: "02",
+    nombre: "Content Creation",
+    detalle: "Contenido creativo que comunica con intención."
+  },
+  {
+    numero: "03",
+    nombre: "Creative Design",
+    detalle: "Diseño visual que transforma conceptos en experiencias."
+  },
+  {
+    numero: "04",
+    nombre: "Storytelling",
+    detalle: "Historias auténticas que inspiran y conectan."
+  }
+];
+---
+
+<Seccion
+  id="about-comunicata"
+  etiqueta="01 / ABOUT"
+  titulo="WHERE IDEAS COME TO LIFE."
+>
+  <div class="mb-12 max-w-3xl" data-revelar>
+    <p class="font-texto text-lg leading-relaxed text-texto-suave md:text-xl">
+      COMUNICATA es un espacio creativo donde la comunicación,
+      el diseño y las ideas se convierten en historias que conectan.
+      Un lugar para explorar nuevas perspectivas, compartir
+      inspiración y crear con propósito.
+    </p>
+  </div>
+
+  <ul class="grid gap-6 sm:grid-cols-2" data-revelar-cascada>
+    {
+      areas.map((area) => (
+        <li class="borde-marca rounded-marca bg-superficie p-8 shadow-marca transition-transform duration-300 hover:-translate-y-1">
+          <p class="font-texto text-sm text-marca">
+            {area.numero}
+          </p>
+
+          <h3 class="mt-4 font-titulos text-2xl font-bold text-texto">
+            {area.nombre}
+          </h3>
+
+          <p class="mt-3 font-texto leading-relaxed text-texto-suave">
+            {area.detalle}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</Seccion>
