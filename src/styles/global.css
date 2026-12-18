@@ -35,7 +35,7 @@
 
 @font-face {
   font-family: "Space Grotesk";
-  src: url("/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+  src: url("../../pack/fuentes/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
@@ -43,24 +43,23 @@
 
 @font-face {
   font-family: "DM Sans";
-  src: url("/fonts/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+  src: url("../../pack/fuentes/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
   font-style: normal;
   font-weight: 100 1000;
   font-display: swap;
 }
 
-
 @theme {
   --color-*: initial;
 
   /* Colores de COMUNICATA */
-  --color-fondo: #FAF6F0;
-  --color-superficie: #FFFCF8;
-  --color-texto: #382B2B;
-  --color-texto-suave: #6D5A58;
-  --color-borde: #D8A7B1;
-  --color-marca: #6D293D;
-  --color-marca-contraste: #FFFFFF;
+  --color-fondo: #faf6f0;
+  --color-superficie: #fffcf8;
+  --color-texto: #382b2b;
+  --color-texto-suave: #6d5a58;
+  --color-borde: #d8a7b1;
+  --color-marca: #6d293d;
+  --color-marca-contraste: #ffffff;
 
   /* Tipografías */
   --font-titulos: "Space Grotesk", sans-serif;
@@ -68,9 +67,8 @@
 
   /* Esquinas y sombras */
   --radius-marca: 8px;
-  --shadow-marca: 0 8px 24px rgba(56, 43, 43, 0.10);
+  --shadow-marca: 0 8px 24px rgba(56, 43, 43, 0.1);
 }
-
 
 :root {
   --borde-ancho: 1px; /* POR DEFINIR -> borde-marca */
@@ -119,5 +117,17 @@
   html.animar [data-revelar],
   html.animar [data-revelar-cascada] > * {
     opacity: 0;
+  }
+}
+/* Cursor personalizado de COMUNICATA */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.cursor-comunicata-activo body,
+  html.cursor-comunicata-activo body * {
+    cursor: none;
+  }
+
+  #cursor-circulo {
+    box-shadow: 0 0 0 1px var(--color-marca);
   }
 }

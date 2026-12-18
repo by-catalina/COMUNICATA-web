@@ -1,4 +1,3 @@
-
 /*
   Configuración general del sitio COMUNICATA.
   Nombre, descripción, menú, encabezado y redes sociales.

@@ -1,103 +1,92 @@
-
 ---
-/*
-  Página Explore de COMUNICATA.
-  Proyectos reales de comunicación, diseño y cobertura.
-*/
 import Layout from "../layouts/Layout.astro";
 import Contenedor from "../components/ui/Contenedor.astro";
 
-const proyectos = [
+const documentos = [
   {
-    numero: "01",
-    categoria: "CONTENT CREATION · VIDEO",
-    titulo: "Debut de Ecuador en el Mundial",
+    categoria: "PROFESSIONAL PROFILE",
+    titulo: "My CV",
     descripcion:
-      "Proyecto audiovisual realizado para la UIDE, en el que participé en la creación de contenido sobre el debut de Ecuador en el Mundial, combinando comunicación, creatividad y narrativa visual.",
-    imagen: "/debut-ecuador.jpg",
-    alt: "Fotografía del proyecto sobre el debut de Ecuador en el Mundial",
+      "Conoce mi formación académica, experiencia y habilidades en el mundo de la comunicación.",
+    enlace: "/documentos/cv.pdf",
+    boton: "View CV",
   },
   {
-    numero: "02",
-    categoria: "DESIGN · PERSONAL BRANDING",
-    titulo: "Mi portafolio creativo",
+    categoria: "CREATIVE EXPERIENCE",
+    titulo: "Portfolio",
     descripcion:
-      "Portafolio personal diseñado en Canva, donde reuní mis trabajos, habilidades e intereses creativos. Este proyecto me permitió experimentar con el diseño visual y desarrollar mi identidad personal.",
-    imagen: "/portafolio.jpg",
-    alt: "Captura del portafolio personal diseñado en Canva",
+      "Una selección de mis trabajos, experiencias e ideas que reflejan mi identidad creativa como comunicadora.",
+    enlace: "/documentos/portafolio.pdf",
+    boton: "View Portfolio",
   },
   {
-    numero: "03",
-    categoria: "EVENT COVERAGE · SPORTS COMMUNICATION",
-    titulo: "Cobertura Copa Mitad del Mundo",
+    categoria: "CONTENT CREATION",
+    titulo: "Media Kit",
     descripcion:
-      "Experiencia de cobertura de la Copa Mitad del Mundo, en la que participé en la creación de contenido y el registro de momentos del evento deportivo, poniendo en práctica mis habilidades de comunicación.",
-    imagen: "/copa-mitad-del-mundo.jpg",
-    alt: "Fotografía de la cobertura de la Copa Mitad del Mundo",
+      "Descubre mi perfil como creadora de contenido y las posibilidades de conectar y colaborar conmigo.",
+    enlace: "/documentos/media-kit.pdf",
+    boton: "View Media Kit",
   },
 ];
 ---
 
 <Layout title="Explore | COMUNICATA">
-  <section class="py-20 md:py-32">
+  <section class="py-20 md:py-28">
     <Contenedor>
       <div class="max-w-4xl" data-revelar>
-        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-marca">
-          02 / EXPLORE MY WORLD
-        </p>
-
-        <h1 class="mt-6 font-titulos text-6xl font-bold leading-tight tracking-tight text-texto md:text-8xl">
+        <h1
+          class="font-titulos text-5xl leading-tight font-bold tracking-tight text-texto sm:text-6xl md:text-8xl"
+        >
           THE CREATIVE <span class="text-marca">SIDE.</span>
         </h1>
 
         <p class="mt-8 max-w-2xl font-texto text-xl leading-relaxed text-texto-suave">
-          A little look into my creative world. Here are some of the
-          projects and experiences that have helped me explore my
-          passion for communication, content creation and design.
+          Un pequeño vistazo a mi universo creativo. Descubre quién soy, lo que hago y las
+          diferentes formas en las que podemos conectar.
         </p>
       </div>
 
-      <div
-        class="mt-20 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-        data-revelar-cascada
-      >
+      <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3" data-revelar-cascada>
         {
-          proyectos.map((proyecto) => (
-            <article class="borde-marca overflow-hidden rounded-marca bg-superficie shadow-marca transition-transform duration-300 hover:-translate-y-1">
-              <img
-                src={proyecto.imagen}
-                alt={proyecto.alt}
-                class="aspect-[4/3] w-full object-cover"
-                loading="lazy"
-              />
+          documentos.map((documento) => (
+            <article class="h-full">
+              <a
+                href={documento.enlace}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${documento.boton} (PDF, nueva pestaña)`}
+                class="group flex h-full flex-col overflow-hidden rounded-marca bg-superficie shadow-marca borde-marca motion-safe:transition-all motion-safe:duration-300 motion-safe:hover:-translate-y-2"
+              >
+                <div class="flex min-h-56 flex-col justify-between bg-borde/20 p-8 transition-colors duration-300 group-hover:bg-marca group-hover:text-marca-contraste">
+                  <p class="text-xs font-bold tracking-widest">{documento.categoria}</p>
 
-              <div class="p-7">
-                <p class="font-texto text-xs font-semibold tracking-widest text-marca">
-                  {proyecto.categoria}
-                </p>
+                  <h2 class="mt-8 font-titulos text-4xl font-bold">{documento.titulo}</h2>
 
-                <h2 class="mt-4 font-titulos text-2xl font-bold text-texto">
-                  {proyecto.titulo}
-                </h2>
+                  <span
+                    class="mt-5 text-3xl motion-safe:transition-transform motion-safe:group-hover:translate-x-2"
+                    aria-hidden="true"
+                  >
+                    ↗
+                  </span>
+                </div>
 
-                <p class="mt-4 font-texto leading-relaxed text-texto-suave">
-                  {proyecto.descripcion}
-                </p>
-              </div>
+                <div class="flex flex-1 flex-col p-8">
+                  <p class="leading-relaxed text-texto-suave">{documento.descripcion}</p>
+
+                  <p class="mt-auto pt-8 font-bold text-marca">{documento.boton} ↗</p>
+                </div>
+              </a>
             </article>
           ))
         }
       </div>
 
       <div class="mt-20 border-t border-borde pt-10" data-revelar>
-        <h2 class="font-titulos text-2xl font-bold text-texto">
-          EVERY IDEA HAS A STORY.
-        </h2>
+        <h2 class="font-titulos text-3xl font-bold text-marca">EVERY IDEA HAS A STORY.</h2>
 
-        <p class="mt-4 max-w-2xl font-texto text-texto-suave">
-          Cada proyecto representa una experiencia diferente,
-          una oportunidad para aprender y una nueva manera
-          de contar historias.
+        <p class="mt-4 max-w-2xl leading-relaxed text-texto-suave">
+          La comunicación es mi manera de transformar ideas en historias, crear experiencias y
+          conectar con las personas.
         </p>
       </div>
     </Contenedor>
