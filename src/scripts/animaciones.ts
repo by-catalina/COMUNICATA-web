@@ -48,7 +48,7 @@ export function iniciarAnimaciones(): void {
       () => {
         animate(
           hijos,
-          { opacity: [0, 1], y: [desplazamiento, 0] },
+          { opacity: [1, 1], y: [desplazamiento, 0] },
           { duration: duracion, ease: "easeOut", delay: stagger(escalonado) },
         );
       },
