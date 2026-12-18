@@ -116,7 +116,7 @@
      menos movimiento; sin ella, todo se ve normal. */
   html.animar [data-revelar],
   html.animar [data-revelar-cascada] > * {
-    opacity: 0;
+    opacity: 1;
   }
 }
 /* Cursor personalizado de COMUNICATA */
