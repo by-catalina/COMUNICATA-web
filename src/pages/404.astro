@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import Boton from "../components/ui/Boton.astro";
+---
+
+<Layout
+  title="Página no encontrada | COMUNICATA"
+  description="La página que buscas no está disponible. Regresa al inicio y continúa explorando COMUNICATA."
+>
+  <section class="py-32 text-center">
+    <Contenedor>
+      <p class="font-titulos text-8xl font-bold text-marca">404</p>
+
+      <h1 class="mt-6 font-titulos text-4xl font-bold text-texto">OOPS! WRONG TURN.</h1>
+
+      <p class="mt-6 text-lg text-texto-suave">
+        La página que buscas no existe. Pero todavía hay muchas historias por explorar.
+      </p>
+
+      <div class="mt-8">
+        <Boton href="/">BACK TO HOME</Boton>
+      </div>
+    </Contenedor>
+  </section>
+</Layout>

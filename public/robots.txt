@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://comunicata-web.pages.dev/sitemap-index.xml
